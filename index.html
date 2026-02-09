@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REIDI Project — One‑Page Site</title>
+  <meta name="description" content="REIDI project one‑page website: description, about, services, and contact." />
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#111827;        /* gray-900 */
+      --muted:#94a3b8;        /* slate-400 */
+      --text:#e5e7eb;         /* gray-200 */
+      --accent:#22d3ee;       /* cyan-400 */
+      --accent-2:#a78bfa;     /* violet-400 */
+      --ring: rgba(34,211,238,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --logo-h: 120px;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(167,139,250,.25), transparent),
+                  radial-gradient(900px 600px at 110% 10%, rgba(34,211,238,.15), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    /* Make images responsive by default */
+    img{max-width:100%; height:auto}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: rgba(15,23,42,.6); border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; min-height:calc(var(--logo-h) + 16px); padding:8px 0;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    /* Control the LOGO size here */
+    .brand img{ height: var(--logo-h); width: auto; max-width: 220px; object-fit: contain; display:block; /* avoid baseline cropping */ border-radius:8px; }
+    .nav a{color:var(--text); opacity:.85}
+    .menu{display:flex; gap:18px}
+    .menu a{padding:8px 10px; border-radius:10px}
+    .menu a:hover{background:rgba(148,163,184,.12)}
+    .menu-toggle{display:none; background:none; border:1px solid rgba(148,163,184,.3); color:var(--text); padding:8px 10px; border-radius:10px}
+
+    /* Hero */
+    .hero{padding:80px 0 40px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+          border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); box-shadow:var(--shadow)}
+    /* Single‑column hero card since we only have text */
+    .hero .card{display:block; padding:28px}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; color:var(--muted); font-size:.9rem}
+    .eyebrow .dot{width:8px; height:8px; border-radius:999px; background:linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow:0 0 0 6px rgba(34,211,238,.15)}
+    h1{font-size:clamp(28px, 4vw, 44px); line-height:1.15; margin:10px 0}
+    .lead{font-size:1.05rem; color:#cbd5e1}
+    .cta{display:flex; gap:12px; margin-top:18px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(148,163,184,.25); cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#0b1220; border:none; font-weight:700}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-title{font-size:1.8rem; margin:0 0 8px}
+    .section-sub{color:var(--muted); margin:0 0 24px}
+
+    /* About */
+    /* Make the Background panel full‑width like the Contact panel */
+    .about-grid{display:grid; grid-template-columns:1fr; gap:24px}
+    .panel{background:var(--panel); border:1px solid rgba(148,163,184,.25); border-radius:var(--radius); padding:22px}
+
+    /* Services */
+    /* Single column so the service box matches Contact width */
+    .services{display:grid; grid-template-columns:1fr; gap:18px}
+    .service{background:var(--panel); border:1px solid rgba(148,163,184,.25); border-radius:var(--radius); padding:20px}
+    .service h3{margin-top:0}
+
+    /* Contact */
+    .contact-grid{display:block}
+    form{display:grid; gap:12px}
+    label{font-size:.9rem; color:var(--muted)}
+    input, textarea{background:#0b1220; color:var(--text); border:1px solid rgba(148,163,184,.25); border-radius:12px; padding:12px}
+    input:focus, textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--ring)}
+    textarea{min-height:120px; resize:vertical}
+    .note{font-size:.85rem; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:30px 0 60px; color:var(--muted); text-align:center}
+    .footer-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .about-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .menu.open{display:flex; flex-direction:column; position:absolute; top:64px; right:16px; background:var(--panel); border:1px solid rgba(148,163,184,.2); border-radius:14px; padding:10px; box-shadow:var(--shadow)}
+      .menu-toggle{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Avoid spaces in filenames: rename to logo-reidi.png if possible -->
+        <img src="LOGOREIDI2.png" alt="REIDI Project Logo" />
+        <span></span>
+      </div>
+      <nav>
+        <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+        <div id="menu" class="menu" role="menubar">
+          <a href="#description" role="menuitem">Description</a>
+          <a href="#about" role="menuitem">About</a>
+          <a href="#services" role="menuitem">Services</a>
+          <a href="#contact" role="menuitem">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Description -->
+  <main class="container hero" id="description">
+    <div class="card">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Official REIDI Project Page</span>
+        <h1>
+          Red‑emitting InGaN‑based micro‑LEDs for micro‑displays
+        </h1>
+        <p class="lead">
+          Micro‑displays for augmented and virtual reality (AR/VR).
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn" href="#about">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About the Project</h2>
+      <p class="section-sub">Context</p>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Background</h3>
+          <p>
+            Micro‑displays for augmented and virtual reality (AR/VR) now generate strong interest. To get a red‑green‑blue (RGB) full‑color micro‑display with a pixel pitch below 10 µm (needed for AR/VR), using the same material family in a monolithic way is the most promising approach. The In<sub>x</sub>Ga<sub>1‑x</sub>N alloy appears as the best candidate. However, the external quantum efficiency of III‑nitride LEDs drops dramatically for emission wavelengths above 500 nm, which is a key challenge for red emission with InGaN. This limitation is mainly explained by the strong material degradation of the InGaN alloy for high In content (x<sub>In</sub> > 25%). To enhance In incorporation while maintaining high crystalline quality, the best solution is to reduce strain in the quantum‑well region by using a high‑quality relaxed InGaN pseudo‑substrate with the proper in‑plane lattice parameter. However, such a pseudo‑substrate does not yet exist. In the REIDI project, three innovative substrate solutions aimed at fabricating the adequate relaxed InGaN pseudo‑substrate will be addressed. A full InGaN LED structure will then be adapted and overgrown to realize highly efficient InGaN‑based red micro‑LEDs — an essential step toward monolithic full‑color micro‑displays.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Products</p>
+      <div class="services">
+        <div class="service">
+          <h3>Future product</h3>
+          <p>Red light‑emitting diode (LED) for µ‑displays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Reach out for opportunities or questions</p>
+      <div class="panel">
+        <h3>Details</h3>
+        <p>
+          <strong>Email:</strong> <a href="mailto:amelie.dussaigne@cea.fr">amelie.dussaigne@cea.fr</a><br/>
+          <strong>Location:</strong> Grenoble 38000, France
+        </p>
+        <h3>Attribution</h3>
+        <p>© <span id="year"></span> Dussaigne Amélie. All rights reserved.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#description">Top</a>
+        <span>•</span>
+        <a href="#about">About</a>
+        <span>•</span>
+        <a href="#services">Services</a>
+        <span>•</span>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+    toggle?.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
